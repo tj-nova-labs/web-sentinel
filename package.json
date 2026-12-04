@@ -17,7 +17,8 @@
     "start": "node src/console/server.mjs",
     "test": "node --test tests/adapters.test.mjs tests/console.test.mjs tests/core.test.mjs tests/security-matrix.test.mjs",
     "verify": "node src/cli.mjs verify",
-    "demo": "node examples/demo.mjs"
+    "demo": "node examples/demo.mjs",
+    "simulate": "node src/cli.mjs simulate"
   },
   "files": ["src", "examples", "docs", "README.md", "LICENSE"],
   "engines": { "node": ">=20" }

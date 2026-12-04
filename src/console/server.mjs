@@ -7,7 +7,7 @@ import { MemoryTokenBucketStore } from '../core/rate-store.mjs';
 import { generateBundle } from '../generators.mjs';
 
 const root = normalize(join(dirname(fileURLToPath(import.meta.url)), 'public'));
-const port = Number(process.env.TJ_SENTINEL_PORT || 1107);
+const port = Number(process.env.WEB_SENTINEL_PORT || 8787);
 const rateStore = new MemoryTokenBucketStore();
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 const responseHeaders = {
