@@ -1,0 +1,22 @@
+:root {
+  --ws-surface: #ebe7df;
+  --ws-surface-elevated: #f7f3eb;
+  --ws-text: #242a27;
+  --ws-text-muted: #77766f;
+  --ws-accent: #a4563d;
+  --ws-border: #c8c0b3;
+  --ws-danger: #a33c32;
+  --ws-success: #3d735b;
+  --ws-radius: 0;
+  --ws-font-display: Georgia, serif;
+  --ws-font-body: Inter, "Segoe UI", Arial, sans-serif;
+  --ws-space-compact: .5rem;
+  --ws-space-regular: 1rem;
+  --ws-space-section: 4rem;
+  --ws-motion-fast: 140ms;
+  --ws-motion-base: 260ms;
+  --ws-motion-slow: 600ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ws-motion-fast: 0ms; --ws-motion-base: 0ms; --ws-motion-slow: 0ms; }
+}

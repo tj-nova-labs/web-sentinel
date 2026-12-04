@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebe7df">
+  <title>Web Sentinel · policy console</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#top">WEB SENTINEL</a>
+    <div class="truth"><i></i><span>Local policy console</span><b>No claim of perfect security</b></div>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">WEB SENTINEL / POLICY INSTRUMENT</p>
+      <h1>One boundary<br><em>for every site.</em></h1>
+      <p class="lead">AI crawler governance, hostile requests, rate abuse, browser security headers and framework adapters under one policy. Simulate first, enforce later; every verdict carries reason codes.</p>
+      <div class="scope"><span>STATIC</span><span>NODE</span><span>NEXT</span><span>WORKERS</span><span>NGINX</span></div>
+    </section>
+
+    <div class="spine" aria-hidden="true"><span></span></div>
+
+    <section class="instrument" aria-labelledby="policy-title">
+      <div class="section-index">01 / POLICY</div>
+      <div class="panel policy-panel">
+        <div class="panel-title"><div><p>Policy composer</p><h2 id="policy-title">Draw the boundary</h2></div><output id="postureSummary">Search yes · training no</output></div>
+        <div class="field-grid">
+          <label>AI crawler posture
+            <select id="posture">
+              <option value="search-only">Allow AI search, refuse training crawls</option>
+              <option value="verified-only">Allow verified AI crawlers only</option>
+              <option value="open">Open public content</option>
+              <option value="closed">Close to all AI crawlers</option>
+            </select>
+          </label>
+          <label>Mode
+            <select id="mode"><option value="observe">Observe first (default)</option><option value="enforce">Enforce</option></select>
+          </label>
+          <label>Public request capacity<input id="publicCapacity" type="number" min="1" max="10000" value="120"></label>
+          <label>Sensitive path capacity<input id="sensitiveCapacity" type="number" min="1" max="1000" value="12"></label>
+          <label class="wide">Allowed browser origins (comma separated)<input id="origins" value="https://example.com" spellcheck="false"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="instrument simulator" aria-labelledby="sim-title">
+      <div class="section-index">02 / REQUEST</div>
+      <div class="panel">
+        <div class="panel-title"><div><p>Attack and compatibility simulator</p><h2 id="sim-title">Cross the boundary</h2></div><span class="status-dot" id="apiState">API</span></div>
+        <div class="sim-grid">
+          <form id="simForm">
+            <label>Preset<select id="preset"><option value="normal">Normal visit</option><option value="aiSearch">AI search crawler</option><option value="aiTraining">AI training crawler</option><option value="sqli">SQL injection</option><option value="xss">XSS</option><option value="traversal">Path traversal</option><option value="prompt">Prompt injection</option><option value="csrf">Cross-site write</option></select></label>
+            <div class="pair"><label>Method<select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label><label>Path<input id="path" value="/"></label></div>
+            <label>User-Agent<input id="ua" value="Mozilla/5.0" spellcheck="false"></label>
+            <label>Body<textarea id="body" rows="4" spellcheck="false"></textarea></label>
+            <button type="submit">Evaluate request <span>→</span></button>
+          </form>
+          <div class="boundary" id="boundary">
+            <div class="rail"><i></i><span class="pulse"></span></div>
+            <div class="verdict" id="verdict"><small>Waiting</small><strong>READY</strong><p>Pick a preset and run it.</p></div>
+            <ol id="reasons"><li>Policy loaded</li><li>Reason codes appear here</li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="instrument" aria-labelledby="adapter-title">
+      <div class="section-index">03 / ADAPTERS</div>
+      <div class="panel">
+        <div class="panel-title"><div><p>Framework adapters</p><h2 id="adapter-title">Generate the bundle</h2></div><button id="generate">Generate all configs</button></div>
+        <div class="adapter-grid">
+          <article><b>STATIC</b><h3>Headers + crawler policy</h3><p>Plain HTML, Pages, any static host.</p><code>_headers · robots.txt</code></article>
+          <article><b>NODE</b><h3>Runtime middleware</h3><p>Verdicts, CSRF, rate limits and audit.</p><code>createNodeMiddleware()</code></article>
+          <article><b>EDGE</b><h3>Workers / Next</h3><p>Edge blocking with the same verdicts.</p><code>withSentinel()</code></article>
+          <article><b>PROXY</b><h3>Nginx / Cloudflare</h3><p>Reviewable config and an undeployed plan.</p><code>PLAN_NOT_DEPLOYED</code></article>
+        </div>
+        <div class="receipt" id="receipt" hidden><div><small>BUNDLE RECEIPT</small><strong id="fileCount">0</strong><span>deterministic files</span></div><pre id="hashes"></pre><button id="download">Download JSON bundle</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>WEB SENTINEL / LOCAL-FIRST</span><p>It reduces attack surface and makes controls verifiable. It does not replace updates, a production WAF, backups or incident response.</p></footer>
+</body>
+</html>

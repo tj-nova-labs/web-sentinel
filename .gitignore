@@ -1,0 +1,4 @@
+node_modules/
+sentinel-bundle/
+output/
+.DS_Store

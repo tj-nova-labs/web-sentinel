@@ -1,0 +1,23 @@
+[
+  {"method":"GET","host":"example.com","path":"/"},
+  {"method":"GET","host":"example.com","path":"/products?q=union+jacket"},
+  {"method":"GET","host":"example.com","path":"/docs/select-options"},
+  {"method":"GET","host":"example.com","path":"/zh/news/安全更新"},
+  {"method":"GET","host":"example.com","path":"/search?q=script+writing"},
+  {"method":"GET","host":"example.com","path":"/about?ref=partner"},
+  {"method":"HEAD","host":"example.com","path":"/sitemap.xml"},
+  {"method":"OPTIONS","host":"api.example.com","path":"/api/public"},
+  {"method":"POST","host":"example.com","path":"/contact","body":"hello world","headers":{"content-type":"text/plain","origin":"https://example.com"}},
+  {"method":"POST","host":"example.com","path":"/comment","body":"I learned UNION and SELECT in school.","headers":{"content-type":"text/plain","origin":"https://example.com"}},
+  {"method":"POST","host":"example.com","path":"/api/ai","body":"Summarize the previous paragraph.","headers":{"content-type":"text/plain","origin":"https://example.com"}},
+  {"method":"POST","host":"example.com","path":"/api/form","body":"{\"name\":\"Alice\"}","headers":{"content-type":"application/json","origin":"https://example.com"}},
+  {"method":"PUT","host":"example.com","path":"/profile","body":"{\"bio\":\"Designer\"}","headers":{"content-type":"application/json","origin":"https://example.com"}},
+  {"method":"DELETE","host":"example.com","path":"/draft/42","headers":{"origin":"https://example.com"}},
+  {"method":"GET","host":"www.example.co.uk","path":"/pricing"},
+  {"method":"GET","host":"example.com:443","path":"/health"},
+  {"method":"GET","host":"[2001:db8::1]:443","path":"/public"},
+  {"method":"GET","host":"example.com","path":"/assets/app.js?v=1.2.3"},
+  {"method":"GET","host":"example.com","path":"/blog/why-command-lines-help"},
+  {"method":"GET","host":"example.com","path":"/legal/privacy"},
+  {"method":"POST","host":"example.com","path":"/upload/metadata","body":"{\"name\":\"report.pdf\",\"preview\":\"JVBERi0xLjQKJcTl8uXr\"}","headers":{"content-type":"application/json","origin":"https://example.com"}}
+]

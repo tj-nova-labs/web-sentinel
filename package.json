@@ -1,0 +1,24 @@
+{
+  "name": "web-sentinel",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "One auditable policy for AI crawlers, hostile requests, rate abuse and security headers, with the same verdicts on Node, Next.js, Cloudflare Workers, Nginx and static hosts.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/tj-nova-labs/web-sentinel.git" },
+  "keywords": ["ai-crawlers", "bot-protection", "security", "waf", "middleware", "express", "nextjs", "cloudflare-workers", "rate-limit", "robots-txt"],
+  "exports": {
+    ".": "./src/index.mjs",
+    "./node": "./src/adapters/node.mjs",
+    "./cloudflare": "./src/adapters/cloudflare.mjs",
+    "./next": "./src/adapters/next.mjs"
+  },
+  "bin": { "web-sentinel": "./src/cli.mjs" },
+  "scripts": {
+    "start": "node src/console/server.mjs",
+    "test": "node --test tests/adapters.test.mjs tests/console.test.mjs tests/core.test.mjs tests/security-matrix.test.mjs",
+    "verify": "node src/cli.mjs verify",
+    "demo": "node examples/demo.mjs"
+  },
+  "files": ["src", "examples", "docs", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" }
+}
