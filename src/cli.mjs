@@ -5,7 +5,10 @@ import { generateBundle } from './generators.mjs';
 import { simulate, formatRows, DEMO_POLICY } from './simulate.mjs';
 
 const [command = 'help', input = '', output = 'sentinel-bundle'] = process.argv.slice(2);
-if (command === 'generate') {
+if (command === '--version' || command === '-v' || command === 'version') {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  console.log(`web-sentinel ${pkg.version}`);
+} else if (command === 'generate') {
   const policy = input ? JSON.parse(await readFile(resolve(input), 'utf8')) : {};
   const bundle = generateBundle(policy), root = resolve(output);
   await mkdir(root, { recursive: true });
@@ -19,5 +22,5 @@ if (command === 'generate') {
   const bundle = generateBundle({});
   console.log(JSON.stringify({ ok: true, schema: bundle.schema, adapters: bundle.capabilities, files: Object.keys(bundle.files).length }));
 } else {
-  console.log('Usage: web-sentinel simulate [policy.json] | generate [policy.json] [output-directory] | verify');
+  console.log('Usage: web-sentinel simulate [policy.json] | generate [policy.json] [output-directory] | verify | --version');
 }
