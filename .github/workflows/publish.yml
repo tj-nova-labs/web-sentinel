@@ -1,9 +1,7 @@
 name: publish
-# Runs when a GitHub Release is published. Publishes to npm with provenance;
+# Run by hand (Actions > publish > Run workflow). Publishes to npm with provenance;
 # once the package exists, npm Trusted Publishing (OIDC) replaces any token.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 permissions:
   contents: read
