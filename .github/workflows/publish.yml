@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: npm
-      url: https://www.npmjs.com/package/@tj-nova-labs/web-sentinel
+      url: https://www.npmjs.com/package/@tj-nova-ltd/web-sentinel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

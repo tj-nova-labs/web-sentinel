@@ -9,12 +9,12 @@
 ## Quick start
 
 ```bash
-npm install github:tj-nova-labs/web-sentinel
+npm install @tj-nova-ltd/web-sentinel
 ```
 
 ```js
 import express from 'express';
-import { createNodeMiddleware } from 'web-sentinel/node';
+import { createNodeMiddleware } from '@tj-nova-ltd/web-sentinel/node';
 
 const app = express();
 // observe: nothing is blocked, every would-be block is reported with its reason code
@@ -24,7 +24,7 @@ app.use(createNodeMiddleware({ mode: 'observe', ai: { posture: 'search-only' } }
 When the log is clean, enforce. Enforcement needs a rate store (in-memory below; use a shared store with several instances):
 
 ```js
-import { MemoryTokenBucketStore } from 'web-sentinel';
+import { MemoryTokenBucketStore } from '@tj-nova-ltd/web-sentinel';
 
 app.use(createNodeMiddleware(
   { mode: 'enforce', ai: { posture: 'search-only' }, browser: { allowedOrigins: ['https://example.com'] } },
@@ -32,7 +32,7 @@ app.use(createNodeMiddleware(
 ));
 ```
 
-Try the policy without a server: `npx web-sentinel simulate`. Node 20+, no runtime dependencies.
+Try the policy without a server: `npx @tj-nova-ltd/web-sentinel simulate`. Node 20+, no runtime dependencies.
 
 <p align="center"><img src="docs/demo.gif" alt="web-sentinel simulate: browser and AI search allowed; training crawler, SQL injection, traversal and cross-site write blocked" width="100%"></p>
 
@@ -53,10 +53,10 @@ Try the policy without a server: `npx web-sentinel simulate`. Node 20+, no runti
 
 | Target | Use |
 |---|---|
-| Node / Express | `createNodeMiddleware(policy, options)` from `web-sentinel/node` |
-| Next.js | `createNextSentinel(policy, options)` from `web-sentinel/next` |
-| Cloudflare Workers | `withSentinel(handler, policy, options)` from `web-sentinel/cloudflare` |
-| Static hosts | `npx web-sentinel generate policy.json out/` writes `_headers` and `robots.txt` |
+| Node / Express | `createNodeMiddleware(policy, options)` from `@tj-nova-ltd/web-sentinel/node` |
+| Next.js | `createNextSentinel(policy, options)` from `@tj-nova-ltd/web-sentinel/next` |
+| Cloudflare Workers | `withSentinel(handler, policy, options)` from `@tj-nova-ltd/web-sentinel/cloudflare` |
+| Static hosts | `npx @tj-nova-ltd/web-sentinel generate policy.json out/` writes `_headers` and `robots.txt` |
 | Nginx / Cloudflare | the same command writes a reviewable Nginx include and a Cloudflare plan you apply yourself |
 
 The core and the three runtime adapters are tested to return the same verdict for the same request. A local policy console (`npm start`, http://127.0.0.1:8787) lets you edit a policy and replay attacks against it.

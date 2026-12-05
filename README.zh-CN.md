@@ -7,13 +7,13 @@
 ## 上手
 
 ```bash
-npm install github:tj-nova-labs/web-sentinel
-npx web-sentinel simulate        # 不起服务，直接看策略对几类请求怎么判
+npm install @tj-nova-ltd/web-sentinel
+npx @tj-nova-ltd/web-sentinel simulate        # 不起服务，直接看策略对几类请求怎么判
 ```
 
 ```js
 import express from 'express';
-import { createNodeMiddleware } from 'web-sentinel/node';
+import { createNodeMiddleware } from '@tj-nova-ltd/web-sentinel/node';
 
 const app = express();
 app.use(createNodeMiddleware({ mode: 'observe', ai: { posture: 'search-only' } }, { onAudit: (e) => console.log(e) }));
@@ -34,7 +34,7 @@ app.use(createNodeMiddleware({ mode: 'observe', ai: { posture: 'search-only' } }
 | 审计 | 稳定的原因码，请求头和路径脱敏，客户端身份只存哈希，凭据永不落日志 |
 
 ## 适配
-Node / Express、Next.js、Cloudflare Workers 三个运行时适配器判定一致；静态站、Nginx、Cloudflare 用 `npx web-sentinel generate policy.json out/` 生成配置。本地策略台 `npm start`，地址 http://127.0.0.1:8787。
+Node / Express、Next.js、Cloudflare Workers 三个运行时适配器判定一致；静态站、Nginx、Cloudflare 用 `npx @tj-nova-ltd/web-sentinel generate policy.json out/` 生成配置。本地策略台 `npm start`，地址 http://127.0.0.1:8787。
 
 ## 许可
 MIT。

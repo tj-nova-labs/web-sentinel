@@ -1,6 +1,6 @@
 {
-  "name": "@tj-nova-labs/web-sentinel",
-  "version": "0.1.2",
+  "name": "@tj-nova-ltd/web-sentinel",
+  "version": "0.1.3",
   "type": "module",
   "description": "One auditable policy for AI crawlers, hostile requests, rate abuse and security headers, with the same verdicts on Node, Next.js, Cloudflare Workers, Nginx and static hosts.",
   "license": "MIT",
