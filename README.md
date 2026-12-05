@@ -9,7 +9,7 @@
 ## Quick start
 
 ```bash
-npm install @tj-nova-ltd/web-sentinel
+npm install github:tj-nova-labs/web-sentinel
 ```
 
 ```js
@@ -32,7 +32,7 @@ app.use(createNodeMiddleware(
 ));
 ```
 
-Try the policy without a server: `npx @tj-nova-ltd/web-sentinel simulate`. Node 20+, no runtime dependencies.
+Try the policy without a server: `npx --no-install web-sentinel simulate`. Node 20+, no runtime dependencies.
 
 <p align="center"><img src="docs/demo.gif" alt="web-sentinel simulate: browser and AI search allowed; training crawler, SQL injection, traversal and cross-site write blocked" width="100%"></p>
 
@@ -56,7 +56,7 @@ Try the policy without a server: `npx @tj-nova-ltd/web-sentinel simulate`. Node 
 | Node / Express | `createNodeMiddleware(policy, options)` from `@tj-nova-ltd/web-sentinel/node` |
 | Next.js | `createNextSentinel(policy, options)` from `@tj-nova-ltd/web-sentinel/next` |
 | Cloudflare Workers | `withSentinel(handler, policy, options)` from `@tj-nova-ltd/web-sentinel/cloudflare` |
-| Static hosts | `npx @tj-nova-ltd/web-sentinel generate policy.json out/` writes `_headers` and `robots.txt` |
+| Static hosts | `npx --no-install web-sentinel generate policy.json out/` writes `_headers` and `robots.txt` |
 | Nginx / Cloudflare | the same command writes a reviewable Nginx include and a Cloudflare plan you apply yourself |
 
 The core and the three runtime adapters are tested to return the same verdict for the same request. A local policy console (`npm start`, http://127.0.0.1:8787) lets you edit a policy and replay attacks against it.
